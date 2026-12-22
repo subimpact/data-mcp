@@ -1,0 +1,120 @@
+{
+  "schema": "trust-kit/v1",
+  "kit": "e3e9744c5e8e4d857c7866c4f6c5ec5ebffdddf1",
+  "kitVersion": 1,
+  "repo": {
+    "name": "data-mcp",
+    "public": true
+  },
+  "stack": "node-ts",
+  "forcedStack": null,
+  "units": [
+    {
+      "dir": ".",
+      "stack": "node-ts",
+      "env": [
+        "node"
+      ],
+      "tsconfig": "tsconfig.json"
+    }
+  ],
+  "units_extra": [],
+  "steps": {
+    "eslint": {
+      "kind": "eslint"
+    },
+    "typecheck": {
+      "kind": "typecheck"
+    },
+    "ratchet": {
+      "kind": "ratchet"
+    },
+    "pins": {
+      "kind": "pins"
+    },
+    "public-paths": {
+      "kind": "public-paths"
+    },
+    "deploy-wiring": {
+      "kind": "deploy-wiring",
+      "mode": "block"
+    },
+    "jobs": {
+      "kind": "jobs"
+    },
+    "tests": {
+      "kind": "tests"
+    },
+    "build": {
+      "kind": "build"
+    },
+    "output-scan": {
+      "kind": "output-scan"
+    }
+  },
+  "counters": [
+    "eslintDisable",
+    "eslintDisableNoReason",
+    "tsIgnore",
+    "tsExpectError",
+    "tsNocheck",
+    "asAny",
+    "eslintSuppressions",
+    "typecheckBaseline"
+  ],
+  "tests": {
+    "argv": [
+      "npm",
+      "test"
+    ],
+    "cwd": ".",
+    "offline": true,
+    "fast": false,
+    "from": "package.json scripts.test",
+    "more": []
+  },
+  "build": {
+    "argv": [
+      "npm",
+      "run",
+      "build"
+    ],
+    "cwd": ".",
+    "out": "dist",
+    "offline": false
+  },
+  "deploy": {
+    "scripts": [],
+    "targets": {}
+  },
+  "jobs": {
+    "mode": "block"
+  },
+  "parity": {
+    "name": "dist",
+    "blank": [
+      "\\?v=[0-9a-f]{7,40}",
+      " uid=\"[^\"]*\""
+    ],
+    "strip": [
+      "^tools/trust/",
+      "^tools/lint/",
+      "^AGENTS\\.md$",
+      "^ops/jobs\\.json$",
+      "^\\.gitignore$"
+    ]
+  },
+  "site": null,
+  "lint": {
+    "ignore": [],
+    "untyped": [
+      "test/helpers.ts",
+      "test/readme.test.ts",
+      "test/run.test.ts",
+      "test/stdio.test.ts",
+      "test/subset.test.ts",
+      "test/tools.test.ts"
+    ]
+  },
+  "known_failures": {}
+}

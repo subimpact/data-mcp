@@ -40,6 +40,7 @@
     "southeast-asia"
   ],
   "scripts": {
+    "verify": "node tools/trust/verify.mjs",
     "build": "tsc -p tsconfig.json && cp src/tools.json dist/tools.json",
     "prepublishOnly": "npm run build",
     "typecheck": "tsc -p tsconfig.json --noEmit",

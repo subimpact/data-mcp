@@ -1,0 +1,5 @@
+{
+  "_doc": "tsc --noEmit errors that existed when trust-kit recorded this file. Keyed by file, TS code and message (no line numbers). Written only by trust-kit (init / record); never edit it by hand. It can only shrink.",
+  "total": 0,
+  "entries": []
+}
