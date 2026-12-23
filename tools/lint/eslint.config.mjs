@@ -152,4 +152,19 @@ if (globalReturn.length) {
   });
 }
 
+// trust.json lint.n8n (BRIEF-K11 item 9): globs of n8n Code node files: function bodies (a top-level return, as
+// lint.global_return) that also get the globals of the n8n Code node, so the n8n API itself is no no-undef finding.
+// lint.global_return stays as it is (no n8n globals). Set by the owner, never by init.
+export const N8N_GLOBALS = ['$', '$input', '$json', '$binary', '$node', '$items', '$item', '$now', '$today', '$execution', '$workflow',
+  '$prevNode', '$runIndex', '$env', '$vars', '$parameter', '$position', '$jmespath', '$getWorkflowStaticData', '$fromAI',
+  '$evaluateExpression', '$ifEmpty', '$min', '$max', '$mode', '$nodeVersion', 'DateTime', 'Duration', 'Interval', 'items', 'item'];
+const n8n = trust.lint?.n8n ?? [];
+if (n8n.length) {
+  configs.push({
+    name: 'trust-kit/n8n',
+    files: n8n.map((g) => [g, '**/*.{js,cjs,jsx}']),
+    languageOptions: { sourceType: 'script', parserOptions: { ecmaFeatures: { globalReturn: true } }, globals: Object.fromEntries(N8N_GLOBALS.map((k) => [k, 'readonly'])) },
+  });
+}
+
 export default configs.map((c) => ({ basePath: ROOT, ...c }));
